@@ -1,6 +1,6 @@
 # 📚 Casos de Uso – Sistema de Gerenciamento de Elevadores
 
-Este documento descreve os **16 casos de uso** que compõem o sistema, divididos em **Núcleo Operacional** e **Núcleo Administrativo**.
+Este documento descreve os **13 casos de uso** que compõem o sistema, divididos em **Núcleo Operacional** e **Núcleo Administrativo**.
 
 ---
 
@@ -61,3 +61,8 @@ Este documento descreve os **16 casos de uso** que compõem o sistema, divididos
 ---
 
 > 📄 *Documento consolidado de casos de uso do Sistema de Gerenciamento de Elevadores*  
+
+---
+
+<img width="877" height="1099" alt="use_cases" src="https://github.com/user-attachments/assets/19fbfe67-af44-459b-b8d3-119f1eea35ca" />
+
