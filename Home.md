@@ -43,7 +43,7 @@ O sistema está dividido em **dois núcleos funcionais**:
 | UC_10 | Cadastrar usuário | Usuário Master |
 | UC_11 | Editar usuário | Usuário Master |
 | UC_12 | Excluir usuário | Usuário Master |
-| UC_13 | Gerar logs auditáveis | Usuário Master / Controlador |
+| UC_13 | Gerar logs auditáveis | Usuário Master |
 
 ---
 
