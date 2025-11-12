@@ -1,1 +1,1 @@
-load
+# 📚 Diagrama de Sequência
