@@ -6,240 +6,58 @@ Este documento descreve os **16 casos de uso** que compõem o sistema, divididos
 
 ## 🔸 Núcleo Operacional
 
-### UC_01 – Solicitar transporte
-**Atores:** Passageiro  
-**Pré-condição:** Elevador operacional (não bloqueado ou em modo emergência)  
-**Pós-condição:** Chamada inserida na fila correta  
-
-**Fluxo principal:**
-1. Passageiro informa andar de destino no terminal.  
-2. Sistema identifica qual grupo de elevadores atende o andar.  
-3. Sistema designa o elevador disponível.  
-4. Sistema exibe ao passageiro qual elevador atenderá a chamada.
-
-**Fluxos alternativos:**
-- Andar bloqueado → mensagem “Andar temporariamente indisponível”.  
-- Nenhum elevador disponível → mensagem “Nenhum elevador disponível”.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_01</strong></p></th><th><p><strong>Solicitar transporte</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Passageiro</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Elevador operacional (não bloqueado, não em modo incêndio/emergência)</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Chamada inserida na fila do grupo correto de elevadores</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Passageiro informa andar de destino no terminal;</li><li>Sistema identifica qual conjunto de elevadores atende o andar informado;</li><li>Sistema verifica o status dos elevadores do conjunto;</li><li>Sistema exibe o elevador destinado (ex: "A").</li></ul></td></tr><tr><td><p><strong>Fluxo secundário</strong></p></td><td><ol><li>Todos os elevadores do grupo estão em modo "fora de serviço" ou bloqueados:</li></ol><ul><li>Sistema exibe mensagem: "Elevador indisponível".</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_02 – Realizar autenticação VIP
-**Atores:** Passageiro VIP, Sistema de Reconhecimento Facial  
-**Pré-condição:** Andar VIP selecionado  
-**Pós-condição:** Acesso liberado ao andar VIP  
-
-**Fluxo principal:**
-1. Sistema ativa câmera e solicita olhar para o sensor.  
-2. Captura imagem facial.  
-3. Envia imagem ao sistema de reconhecimento facial.  
-4. Sistema facial retorna identidade validada.  
-5. Sistema libera acesso VIP e exibe confirmação.
-
-**Fluxos alternativos:**
-- Falha de comunicação → “Falha temporária no reconhecimento”.  
-- Passageiro não é VIP → “Convidado sem credencial VIP”.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_02</strong></p></th><th><p><strong>Realizar autenticação VIP</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Passageiro VIP, sistema de reconhecimento facial</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Andar VIP selecionado pelo passageiro</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Acesso liberado ao andar VIP</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Sistema ativa câmera e solicita ao passageiro que olhe para o sensor;</li><li>Sistema captura imagem do rosto;</li><li>Sistema envia a imagem para o sistema de reconhecimento facial;</li><li>Sistema de reconhecimento facial retorna identidade validada;</li><li>Acesso ao andar VIP liberado.</li></ul></td></tr><tr><td><p><strong>Fluxo secundário</strong></p></td><td><ol><li>Passageiro não é VIP:</li></ol><ul><li>Sistema exibe "Passageiro não é categoria VIP."</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_03 – Notificar e parar por excesso de peso
-**Atores:** Passageiro, Sensor de peso  
-**Pré-condição:** Elevador carregado  
-**Pós-condição:** Operação bloqueada  
-
-**Fluxo principal:**
-1. Sensor registra peso atual.  
-2. Sistema compara com limite máximo.  
-3. Sistema imobiliza elevador.  
-4. Exibe mensagem “Excesso de peso”.
-
-**Fluxo alternativo:**  
-- Falha no sensor → sistema bloqueia partida e exibe mensagem de falha.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_03</strong></p></th><th><p><strong>Notificar e parar por excesso de peso</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Passageiro, sensor de peso</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Elevador carregado</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Operação bloqueada</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>O sensor de peso registra o valor atual da carga;</li><li>Sistema compara o peso com o limite máximo configurado;</li><li>Sistema identifica que capacidade máxima foi atingida;</li><li>Sistema imobiliza o elevador no andar atual;</li><li>Sistema exibe mensagem "Excesso de peso: necessário redução de carga para continuar a operação.";</li><li>Operação é bloqueada e as portas permanecem abertas até redução da carga.</li></ul></td></tr><tr><td><p><strong>Fluxo secundário</strong></p></td><td><ol><li>Sensor de peso falha em fornecer leitura:</li></ol><ul><li>Sistema bloqueia partida, abre portas e exibe "Falha no sensor de peso: aguarde suporte".</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_04 – Exibir andar atual e próximas paradas
-**Atores:** Passageiro  
-**Pré-condição:** Display interno operacional  
-**Pós-condição:** Informações exibidas em tempo real  
-
-**Fluxo principal:**
-1. Sistema coleta o andar atual.  
-2. Display exibe andar atual.  
-3. Display mostra próximas paradas.  
-4. Atualiza automaticamente conforme mudanças.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_04</strong></p></th><th><p><strong>Exibir andar atual e próximas paradas (display interno)</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Passageiro</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Display interno operacional</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Passageiro recebendo informações atualizadas do status do elevador</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>O sistema coleta, em tempo real, o andar atual no qual o elevador se encontra;</li><li>O display interno exibe o andar atual;</li><li>O display interno exibe, em ordem, as próximas paradas daquele elevador específico;</li><li>A cada mudança de estado (andar atual alterado, nova chamada adicionada, parada cancelada), o display atualiza a informação automaticamente.</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_05 – Exibir andar atual e sentido
-**Atores:** Passageiro  
-**Pré-condição:** Display externo operacional  
-**Pós-condição:** Passageiro visualiza posição e direção do elevador  
-
-**Fluxo principal:**
-1. Passageiro solicita transporte.  
-2. Sistema atualiza posição e sentido.  
-3. Display externo exibe informações.  
-4. Atualização contínua enquanto o elevador se move.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_05</strong></p></th><th><p><strong>Exibir andar atual e sentido (display externo)</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Passageiro</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Display externo operacional (terminal)</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Passageiro recebendo informações atualizadas do status do elevador solicitado</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Sistema atualiza continuamente a posição e o sentido atual do elevador;</li><li>O display externo exibe: andar atual do elevador e sentido de movimento (subindo / descendo / parado);</li><li>O display atualiza automaticamente quando a posição ou sentido mudam.</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_06 – Tratar situação de incêndio
-**Atores:** Sensor de incêndio  
-**Pré-condição:** Sinal detectado  
-**Pós-condição:** Elevadores parados no térreo com portas abertas  
-
-**Fluxo principal:**
-1. Sistema recebe evento de incêndio.  
-2. Cancela todas as chamadas.  
-3. Envia elevadores ao térreo.  
-4. Mantém portas abertas.  
-5. Bloqueia novas chamadas.
-
-**Fluxo alternativo:**  
-- Elevador já no térreo → apenas abre portas e exibe mensagem de emergência.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_06</strong></p></th><th><p><strong>Tratar situação de incêndio</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Sensor de detecção de incêndio</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Sinal de incêndio detectado por sensor dedicado</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Todos os elevadores no térreo, com portas abertas e operação suspensa</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Sistema recebe evento de "incêndio identificado" do sensor de detecção de incêndio;</li><li>Sistema cancela imediatamente todas as chamadas internas e externas pendentes;</li><li>Sistema exibe mensagem de emergência e encaminha todos os elevadores para o térreo;</li><li>Ao chegar no térreo, o elevador mantém portas abertas;</li><li>Sistema bloqueia toda e qualquer tentativa de nova chamada / seleção de andar enquanto o modo incêndio estiver ativo.</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_07 – Tratar emergência
-**Atores:** Sensor de emergência  
-**Pré-condição:** Sinal detectado  
-**Pós-condição:** Elevador parado no andar mais próximo, operação suspensa  
-
-**Fluxo principal:**
-1. Sistema identifica elevador e posição.  
-2. Calcula andar mais próximo.  
-3. Move elevador até ele.  
-4. Abre portas e exibe mensagem de emergência.  
-5. Após evacuação, fecha portas e fica inoperante.
-
----
-
-### UC_08 – Encaminhar elevador ao andar X
-**Atores:** Usuário Controlador  
-**Pré-condição:** Usuário autenticado, elevador operando  
-**Pós-condição:** Elevador direcionado ao andar X  
-
-**Fluxo principal:**
-1. Controlador acessa painel.  
-2. Seleciona elevador e andar X.  
-3. Confirma operação.  
-4. Sistema direciona e registra log.
-
-**Fluxos alternativos:**  
-- Elevador já no andar → mensagem “já se encontra no andar desejado”.  
-- Elevador bloqueado → mensagem “elevador bloqueado”.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_07</strong></p></th><th><p><strong>Tratar emergência</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Sensor de detecção de emergências gerais</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Sinal de emergência detectado por sensor dedicado</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Elevador parado no andar mais próximo, com portas abertas e operação suspensa até liberação manual</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Sistema recebe evento de "emergência identificada" do sensor de detecção de emergências gerais;</li><li>Sistema identifica o ponto do trajeto em que o elevador está;</li><li>Sistema verifica o andar mais próximo em relação à posição atual;</li><li>Sistema encaminha o elevador até esse andar e abre suas portas;</li><li>Sistema exibe no display interno e externo: "EMERGÊNCIA: AGUARDE EVACUAÇÃO";</li><li>Elevador permanece parado com portas abertas até todos os passageiros saírem;</li><li>Após detecção de cabine vazia, portas fecham e elevador permanece inoperante.</li></ul></td></tr></tbody></table></div>
 
 ---
 
 ## 🔹 Núcleo Administrativo
 
-### UC_09 – Bloquear elevador
-**Atores:** Usuário Controlador  
-**Pré-condição:** Elevador vazio e usuário autenticado  
-**Pós-condição:** Elevador bloqueado  
-
-**Fluxo principal:**
-1. Controlador seleciona elevador.  
-2. Confirma bloqueio.  
-3. Sistema altera estado para bloqueado e registra log.
-
-**Fluxo alternativo:** elevador já bloqueado.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_08</strong></p></th><th><p><strong>Fazer login</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Usuário controlador, usuário master</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Sistema disponível para autenticação e usuário previamente cadastrado</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Usuário autenticado com sessão ativa e permissões aplicadas</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Usuário acessa a tela de login;</li><li>Usuário informa credenciais (login e senha);</li><li>Sistema valida as credenciais;</li><li>Sistema verifica o perfil (controlador ou master);</li><li>Sistema concede acesso ao painel apropriado;</li><li>Sistema registra log auditável de login.</li></ul></td></tr><tr><td><p><strong>Fluxo secundário</strong></p></td><td><ol><li>Credenciais inválidas:</li></ol><ul><li>sistema exibe mensagem de erro e nega acesso.</li></ul><ol><li>Credenciais incorretas:</li></ol><ul><li>sistema exibe mensagem de erro e permite que o usuário tente novamente.</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_10 – Liberar elevador
-**Atores:** Usuário Controlador  
-**Pré-condição:** Elevador bloqueado  
-**Pós-condição:** Elevador liberado  
-
-**Fluxo principal:**
-1. Controlador seleciona elevador.  
-2. Confirma liberação.  
-3. Sistema altera estado e registra log.
-
-**Fluxo alternativo:** elevador já liberado.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_09</strong></p></th><th><p><strong>Configurar elevadores por faixa de andares</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Usuário Master</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Usuário autenticado como master</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Faixas de atendimento de elevadores configuradas para toda lógica operacional</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Usuário acessa painel de configuração de distribuição de elevadores;</li><li>Seleciona um ou mais elevadores;</li><li>Define os intervalos de andares atendidos por estes elevadores;</li><li>Confirma a nova distribuição;</li><li>Sistema salva a nova configuração;</li><li>Sistema registra log auditável.</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_11 – Fazer login
-**Atores:** Usuário Controlador, Usuário Master  
-**Pré-condição:** Sistema disponível, usuário cadastrado  
-**Pós-condição:** Sessão ativa e permissões aplicadas  
-
-**Fluxo principal:**
-1. Usuário informa login/senha.  
-2. Sistema valida credenciais e perfil.  
-3. Concede acesso e registra log.
-
-**Fluxos alternativos:**  
-- Credenciais inválidas → mensagem de erro.  
-- Credenciais incorretas → permitir nova tentativa.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_10</strong></p></th><th><p><strong>Cadastrar usuário</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Usuário Master</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Usuário autenticado como master</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Novo usuário cadastrado e disponível para login</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Usuário acessa tela de "Cadastrar usuário";</li><li>Informa os dados do novo usuário;</li><li>Seleciona o tipo de usuário (Controlador ou Master);</li><li>Confirma criação;</li><li>Sistema registra novo usuário;</li><li>Sistema registra log auditável de cadastro.</li></ul></td></tr><tr><td><p><strong>Fluxo secundário</strong></p></td><td><ol><li>Usuário já cadastrado:</li></ol><ul><li>sistema informa duplicidade e não cadastra.</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_12 – Configurar elevadores por faixa de andares
-**Atores:** Usuário Master  
-**Pré-condição:** Autenticação válida  
-**Pós-condição:** Faixas configuradas e registradas  
-
-**Fluxo principal:**
-1. Master define elevadores e faixas de andares.  
-2. Sistema valida e salva configuração.  
-3. Registra log auditável.
-
-**Fluxo alternativo:** configuração inválida → erro exibido.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_11</strong></p></th><th><p><strong>Editar usuário</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Usuário Master</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Usuário autenticado como master e usuário que será editado previamente cadastrado</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Informações do usuário atualizadas</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Usuário acessa a tela de consulta/gestão de usuários;</li><li>Seleciona um usuário existente;</li><li>Modifica atributos (ex.: nome, nível de permissão, status etc.);</li><li>Confirma alteração;</li><li>Sistema registra novas informações do usuário;</li><li>Sistema registra log auditável de alteração.</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_13 – Cadastrar usuário
-**Atores:** Usuário Master  
-**Pré-condição:** Autenticado como Master  
-**Pós-condição:** Novo usuário cadastrado  
-
-**Fluxo principal:**
-1. Informa dados do novo usuário.  
-2. Define tipo de perfil.  
-3. Sistema registra e gera log.
-
-**Fluxo alternativo:** duplicidade de cadastro.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_12</strong></p></th><th><p><strong>Excluir usuário</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Usuário Master</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Usuário autenticado como master e usuário alvo previamente cadastrado</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Usuário removido definitivamente do sistema</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Usuário acessa tela de consulta/gestão de usuários;</li><li>Seleciona o usuário que deseja excluir;</li><li>Solicita exclusão;</li><li>Sistema exibe mensagem de confirmação;</li><li>Usuário confirma exclusão;</li><li>Sistema exclui usuário definitivamente;</li><li>Sistema registra log auditável de exclusão.</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_14 – Editar usuário
-**Atores:** Usuário Master  
-**Pré-condição:** Usuário existente  
-**Pós-condição:** Dados atualizados  
-
-**Fluxo principal:**
-1. Seleciona usuário.  
-2. Altera atributos.  
-3. Confirma e registra log.
+<div class="joplin-table-wrapper"><table><tbody><tr><th><p><strong>UC_13</strong></p></th><th><p><strong>Gerar logs auditáveis</strong></p></th></tr><tr><td><p><strong>Atores</strong></p></td><td><p>Usuário master, usuário controlador</p></td></tr><tr><td><p><strong>Pré condição</strong></p></td><td><p>Usuário autenticado e logs existentes no sistema</p></td></tr><tr><td><p><strong>Pós condição</strong></p></td><td><p>Logs gerados e exibidos</p></td></tr><tr><td><p><strong>Fluxo principal</strong></p></td><td><ul><li>Usuário acessa a funcionalidade de consulta de logs;</li><li>Escolhe filtros (data, tipo de ação, usuário responsável, elevador, etc);</li><li>Sistema consulta registros;</li><li>Sistema exibe o resultado da busca (tela ou exportável);</li><li>Sistema registra auditoria desta consulta aos logs (ou seja: log gera log);</li></ul></td></tr></tbody></table></div>
 
 ---
 
-### UC_15 – Excluir usuário
-**Atores:** Usuário Master  
-**Pré-condição:** Usuário existente  
-**Pós-condição:** Usuário removido  
-
-**Fluxo principal:**
-1. Seleciona usuário.  
-2. Solicita exclusão e confirma.  
-3. Sistema exclui e registra log.
-
----
-
-### UC_16 – Gerar logs auditáveis
-**Atores:** Usuário Master, Usuário Controlador  
-**Pré-condição:** Logs existentes  
-**Pós-condição:** Logs exibidos e nova auditoria registrada  
-
-**Fluxo principal:**
-1. Acessa funcionalidade de logs.  
-2. Aplica filtros e pesquisa.  
-3. Sistema exibe registros.  
-4. Registra nova auditoria.
-
----
-
-> 📄 *Documento consolidado de casos de uso do Sistema de Gerenciamento de Elevadores (UC_01–UC_16).*  
+> 📄 *Documento consolidado de casos de uso do Sistema de Gerenciamento de Elevadores*  
