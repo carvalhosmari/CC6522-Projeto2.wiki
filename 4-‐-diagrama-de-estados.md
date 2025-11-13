@@ -1,3 +1,5 @@
+# 📚 Diagrama de estados
+
 ### 🔸 Terminal
 <img width="1481" height="441" alt="est01" src="https://github.com/user-attachments/assets/f81e57a7-81d5-4841-87d4-26f33f5413b5" />
 
