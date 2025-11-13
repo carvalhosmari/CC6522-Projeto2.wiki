@@ -2,7 +2,7 @@
 
 ## 📘 Visão Geral
 
-O sistema tem como objetivo **gerenciar e monitorar o funcionamento de uma rede de elevadores**, abrangendo desde o uso por **passageiros e passageiros VIP**, até o controle e manutenção realizados por **usuários controladores** e **usuários master**.
+O sistema tem como objetivo **gerenciar e monitorar elevadores uma rede de hoteis**, abrangendo desde o uso por **passageiros e passageiros VIP**, até o controle e manutenção realizados por **usuários controladores** e **usuários master**.
 
 O sistema garante **operações seguras**, **autenticação individualizada**, **geração de logs auditáveis** e **resposta automática a eventos de emergência** (incêndio, falhas e sobrepeso).
 
