@@ -21,11 +21,11 @@
 
 ---
 ### 🔸 UC_06 - Tratar situação de incêndio
-<img width="1006" height="538" alt="seq07" src="https://github.com/user-attachments/assets/99a7d703-31cd-4830-a20f-7429973ccbd8" />
+<img width="920" height="453" alt="seq06" src="https://github.com/user-attachments/assets/0ac6b886-d57e-4dea-96f9-7d9a633e6dad" />
 
 ---
 ### 🔸 UC_07 - Tratar emergência
-<img width="920" height="453" alt="seq06" src="https://github.com/user-attachments/assets/0ac6b886-d57e-4dea-96f9-7d9a633e6dad" />
+<img width="1006" height="538" alt="seq07" src="https://github.com/user-attachments/assets/99a7d703-31cd-4830-a20f-7429973ccbd8" />
 
 ---
 ### 🔸 UC_08 - Fazer login
